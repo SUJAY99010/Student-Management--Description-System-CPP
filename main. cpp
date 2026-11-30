@@ -1,0 +1,62 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Student {
+    int rollNo;
+    string name;
+    string course;
+    float marks;
+};
+
+Student s[100];
+int count = 0;
+
+void addStudent() {
+    cout << "\nEnter Roll Number: ";
+    cin >> s[count].rollNo;
+
+    cin.ignore();
+
+    cout << "Enter Student Name: ";
+    getline(cin, s[count].name);
+
+    cout << "Enter Course: ";
+    getline(cin, s[count].course);
+
+    cout << "Enter Marks: ";
+    cin >> s[count].marks;
+
+    count++;
+
+    cout << "\nStudent Added Successfully!\n";
+}
+
+void displayStudents() {
+    if (count == 0) {
+        cout << "\nNo Student Records Found!\n";
+        return;
+    }
+
+    cout << "\n--- Student Details ---\n";
+
+    for (int i = 0; i < count; i++) {
+        cout << "\nRoll Number: " << s[i].rollNo;
+        cout << "\nName: " << s[i].name;
+        cout << "\nCourse: " << s[i].course;
+        cout << "\nMarks: " << s[i].marks;
+        cout << "\n----------------------\n";
+    }
+}
+
+void searchStudent() {
+    int roll;
+    cout << "\nEnter Roll Number to Search: ";
+    cin >> roll;
+
+    for (int i = 0; i < count; i++) {
+        if (s[i].rollNo == roll) {
+            cout << "\nStudent Found!";
+            cout << "\nName: " << s[i].name;
+            cout << "\nCourse: " << s[i].course;
+            cout << "\n
