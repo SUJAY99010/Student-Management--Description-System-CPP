@@ -1,0 +1,221 @@
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <sstream>
+using namespace std;
+
+struct Student {
+    string usn, name, branch, semester, phone;
+};
+
+vector<Student> students;
+
+// Load Data
+void loadData() {
+    students.clear();
+    ifstream file("students.txt");
+    string line;
+
+    while (getline(file, line)) {
+        stringstream ss(line);
+        Student s;
+
+        getline(ss, s.usn, '|');
+        getline(ss, s.name, '|');
+        getline(ss, s.branch, '|');
+        getline(ss, s.semester, '|');
+        getline(ss, s.phone, '|');
+
+        if (!s.usn.empty())
+            students.push_back(s);
+    }
+    file.close();
+}
+
+// Save Data
+void saveData() {
+    ofstream file("students.txt");
+
+    for (auto s : students) {
+        file << s.usn << "|" << s.name << "|"
+             << s.branch << "|" << s.semester
+             << "|" << s.phone << endl;
+    }
+
+    file.close();
+}
+
+// Add Student
+void addStudent() {
+    Student s;
+
+    cout << "Enter USN: ";
+    getline(cin, s.usn);
+
+    for (auto old : students) {
+        if (old.usn == s.usn) {
+            cout << "USN already exists!\n";
+            return;
+        }
+    }
+
+    cout << "Enter Name: ";
+    getline(cin, s.name);
+
+    cout << "Enter Branch: ";
+    getline(cin, s.branch);
+
+    cout << "Enter Semester: ";
+    getline(cin, s.semester);
+
+    cout << "Enter Phone: ";
+    getline(cin, s.phone);
+
+    students.push_back(s);
+    saveData();
+
+    cout << "Student Added Successfully!\n";
+}
+
+// Display Student
+void displayStudent() {
+    if (students.empty()) {
+        cout << "No Records Found!\n";
+        return;
+    }
+
+    for (auto s : students) {
+        cout << "\nUSN: " << s.usn;
+        cout << "\nName: " << s.name;
+        cout << "\nBranch: " << s.branch;
+        cout << "\nSemester: " << s.semester;
+        cout << "\nPhone: " << s.phone << endl;
+    }
+}
+
+// Search Student
+void searchStudent() {
+    string usn;
+
+    cout << "Enter USN: ";
+    getline(cin, usn);
+
+    for (auto s : students) {
+        if (s.usn == usn) {
+            cout << "\nStudent Found!";
+            cout << "\nName: " << s.name;
+            cout << "\nBranch: " << s.branch;
+            cout << "\nSemester: " << s.semester;
+            cout << "\nPhone: " << s.phone << endl;
+            return;
+        }
+    }
+
+    cout << "Student Not Found!\n";
+}
+
+// Update Student
+void updateStudent() {
+    string usn;
+
+    cout << "Enter USN to Update: ";
+    getline(cin, usn);
+
+    for (auto &s : students) {
+        if (s.usn == usn) {
+            cout << "Enter New Name: ";
+            getline(cin, s.name);
+
+            cout << "Enter New Branch: ";
+            getline(cin, s.branch);
+
+            cout << "Enter New Semester: ";
+            getline(cin, s.semester);
+
+            cout << "Enter New Phone: ";
+            getline(cin, s.phone);
+
+            saveData();
+
+            cout << "Student Updated Successfully!\n";
+            return;
+        }
+    }
+
+    cout << "Student Not Found!\n";
+}
+
+// Delete Student
+void deleteStudent() {
+    string usn;
+
+    cout << "Enter USN to Delete: ";
+    getline(cin, usn);
+
+    for (int i = 0; i < students.size(); i++) {
+        if (students[i].usn == usn) {
+            students.erase(students.begin() + i);
+            saveData();
+
+            cout << "Student Deleted Successfully!\n";
+            return;
+        }
+    }
+
+    cout << "Student Not Found!\n";
+}
+
+// Main Function
+int main() {
+    loadData();
+
+    int choice;
+
+    do {
+        cout << "\n===== STUDENT MANAGEMENT SYSTEM =====\n";
+        cout << "1. Add Student\n";
+        cout << "2. Display Students\n";
+        cout << "3. Search Student\n";
+        cout << "4. Update Student\n";
+        cout << "5. Delete Student\n";
+        cout << "0. Exit\n";
+
+        cout << "\nEnter Your Choice: ";
+
+        cin >> choice;
+        cin.ignore();
+
+        switch (choice) {
+            case 1:
+                addStudent();
+                break;
+
+            case 2:
+                displayStudent();
+                break;
+
+            case 3:
+                searchStudent();
+                break;
+
+            case 4:
+                updateStudent();
+                break;
+
+            case 5:
+                deleteStudent();
+                break;
+
+            case 0:
+                cout << "Thank You!\n";
+                break;
+
+            default:
+                cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
